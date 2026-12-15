@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090911">
+  <title>ورود و ثبت‌نام | HiCome</title>
+  <link rel="stylesheet" href="/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="brand" href="/">Hi<span>Come</span></a>
+    <section class="auth-card">
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button">ورود</button>
+        <button class="tab" id="registerTab" type="button">ثبت‌نام</button>
+        <button class="tab" id="recoverTab" type="button">بازیابی رمز</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h1>خوش برگشتی!</h1>
+        <p>برای ادامه وارد حساب HiCome شو.</p>
+        <label>نام کاربری</label>
+        <input name="username" autocomplete="username" minlength="3" maxlength="20" required>
+        <label>رمز عبور</label>
+        <input name="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">ورود به حساب</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h1>ساخت حساب</h1>
+        <p>یک نام کاربری و رمز عبور انتخاب کن.</p>
+        <label>نام کاربری</label>
+        <input name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+        <small>۳ تا ۲۰ کاراکتر انگلیسی، عدد یا زیرخط (_) </small>
+        <label>رمز عبور</label>
+        <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <label>تکرار رمز عبور</label>
+        <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="primary" type="submit">ثبت‌نام</button>
+      </form>
+
+      <form id="recoverForm" class="auth-form hidden">
+        <h1>بازیابی رمز عبور</h1>
+        <p>برای بازیابی، کد محرمانه‌ای را که هنگام ثبت‌نام دریافت کردی وارد کن.</p>
+        <label>نام کاربری</label>
+        <input name="username" autocomplete="username" required>
+        <label>کد بازیابی</label>
+        <input name="recoveryCode" autocomplete="off" required>
+        <label>رمز عبور جدید</label>
+        <input name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label>تکرار رمز جدید</label>
+        <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="primary" type="submit">تغییر رمز عبور</button>
+      </form>
+
+      <p id="status" class="status" role="status"></p>
+      <section id="recoveryNotice" class="recovery hidden">
+        <h2>کد بازیابی حساب</h2>
+        <p>این کد را در جای امنی نگه دار. فقط همین یک بار نمایش داده می‌شود. اگر آن را گم کنی، بازیابی رمز ممکن نیست.</p>
+        <code id="recoveryCodeOutput"></code>
+        <button type="button" id="copyRecovery">کپی کد</button>
+        <button type="button" id="continueButton">ادامه به HiCome</button>
+      </section>
+    </section>
+    <p class="footnote">برای امنیت، رمز عبورت را با هیچ‌کس به اشتراک نگذار.</p>
+  </main>
+  <script src="/auth.js"></script>
+</body>
+</html>

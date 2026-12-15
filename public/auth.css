@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  padding: 24px; color: #f7f5ff; background:
+  radial-gradient(circle at 15% 15%, #34205e 0, transparent 34%),
+  radial-gradient(circle at 85% 85%, #1b2850 0, transparent 32%), #090911;
+  font-family: Vazirmatn, sans-serif;
+}
+.auth-shell { width: 100%; max-width: 470px; }
+.brand { display: block; text-align: center; margin-bottom: 22px; color: white; text-decoration: none; font-size: 34px; font-weight: 800; }
+.brand span { color: #a78bfa; }
+.auth-card { padding: 28px; border: 1px solid #39304f; border-radius: 22px; background: rgba(22, 21, 34, .96); box-shadow: 0 24px 80px #0008; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 26px; }
+.tab { padding: 10px 5px; border: 1px solid #39354b; border-radius: 10px; color: #c9c4d8; background: #242235; font: inherit; cursor: pointer; }
+.tab.active { color: white; border-color: #8b5cf6; background: #6337b7; }
+.auth-form h1 { margin: 0 0 6px; font-size: 25px; }
+.auth-form p { margin: 0 0 20px; color: #aaa5ba; font-size: 14px; }
+label { display: block; margin: 14px 0 6px; font-size: 14px; }
+input { width: 100%; padding: 13px 14px; border: 1px solid #454157; border-radius: 10px; color: white; background: #11111b; font: inherit; outline: none; }
+input:focus { border-color: #9b75ff; box-shadow: 0 0 0 3px #8b5cf622; }
+small { display: block; margin-top: 6px; color: #aaa5ba; }
+.primary, .recovery button { width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 10px; color: white; background: linear-gradient(110deg, #713de0, #9b5cff); font: inherit; font-weight: 700; cursor: pointer; }
+.primary:disabled { opacity: .6; cursor: wait; }
+.hidden { display: none !important; }
+.status { min-height: 24px; margin: 14px 0 0; color: #ffb4b4; font-size: 14px; }
+.status.success { color: #8ee6b0; }
+.recovery { margin-top: 18px; padding: 16px; border: 1px solid #7253b7; border-radius: 14px; background: #211a35; }
+.recovery h2 { margin: 0 0 8px; font-size: 18px; }
+.recovery p { color: #c5bfd5; font-size: 13px; line-height: 1.8; }
+.recovery code { display: block; padding: 12px; direction: ltr; text-align: center; overflow-wrap: anywhere; color: #fff; background: #111; border-radius: 8px; }
+.recovery button { margin-top: 10px; }
+.footnote { text-align: center; color: #918ba3; font-size: 12px; }

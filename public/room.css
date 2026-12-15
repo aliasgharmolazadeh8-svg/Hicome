@@ -1,0 +1,35 @@
+*{box-sizing:border-box}body{margin:0;background:#090911;color:#f7f5ff;font-family:Vazirmatn,sans-serif;min-height:100vh}
+.top{height:72px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302c42;background:#12111b}
+.brand{font-size:24px;font-weight:900;color:white;text-decoration:none}.brand span{color:#a78bfa}.room-meta{display:flex;align-items:center;gap:12px;color:#d9d3e8}.top code{color:#bda4ff;background:#241d35;padding:7px 10px;border-radius:8px}
+button{font:inherit;cursor:pointer}.top button,.chat form button{border:0;border-radius:9px;background:#7546d3;color:white;padding:10px 15px}.top .outline{background:transparent;border:1px solid #51466a}
+.layout{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"voice members" "chat members";gap:16px}
+.voice-panel,.members,.chat{background:#171624;border:1px solid #302c42;border-radius:16px;min-width:0}.voice-panel{grid-area:voice;padding:22px}.panel-head{display:flex;align-items:center;justify-content:space-between}.eyebrow{font-size:10px;letter-spacing:2px;color:#a98bfa;font-weight:800}.panel-head h1{font-size:23px;margin:4px 0}.connection{font-size:12px;color:#8ee6b0;background:#19352c;padding:7px 11px;border-radius:20px}
+.voice-stage{min-height:250px;margin-top:18px;border:1px solid #302b42;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#27203e,#11111b 70%);display:flex;align-items:center;justify-content:center;padding:25px}
+.voice-empty{text-align:center;max-width:390px}.headphone{font-size:42px}.voice-empty h2{font-size:19px;margin:10px 0}.voice-empty p{font-size:12px;line-height:1.9;color:#9e97ae}
+.voice-members{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.voice-user{width:125px;min-height:125px;border-radius:16px;border:1px solid #403455;background:#211c30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px}.voice-avatar{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#50317f,#31557a);font-size:22px;font-weight:800}.voice-user.speaking{border-color:#9c79ef;box-shadow:0 0 22px #8c62e044}.voice-user small{font-size:11px;color:#c9c1d8}.voice-user .mic-state{font-size:10px;color:#a9a1b7}
+.voice-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.voice-controls button{border:1px solid #49405e;background:#242033;color:#eee9fa;padding:11px 16px;border-radius:11px}.voice-controls button:disabled{opacity:.4;cursor:not-allowed}.voice-controls .join-voice{background:linear-gradient(110deg,#7041d2,#9b5cff);border:0;font-weight:800}.voice-controls #leaveVoiceButton{background:#3b202b;border-color:#613242}.voice-controls span{font-size:11px;color:#9c95aa;width:100%;text-align:center}.voice-note{text-align:center;color:#817a91;font-size:10px;margin-top:14px}
+.members{grid-area:members;padding:17px}.members h3{margin:0 0 14px;font-size:15px}.member{display:flex;align-items:center;gap:9px;padding:9px 5px;border-radius:9px;color:#d8d2e4;font-size:12px}.avatar{width:31px;height:31px;border-radius:10px;background:#48316f;display:grid;place-items:center;font-weight:700}
+.chat{grid-area:chat;display:flex;flex-direction:column;min-height:240px}.chat-head{padding:13px 18px;border-bottom:1px solid #302c42;display:flex;align-items:center;justify-content:space-between}.chat-head h2{font-size:14px;margin:0}.chat-head span{font-size:11px;color:#9189a2}
+.messages{height:160px;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}.welcome{text-align:center;color:#938ba4;font-size:12px;margin:auto}.message{max-width:85%;align-self:flex-start;background:#252236;padding:9px 12px;border-radius:12px 12px 12px 3px}.message.mine{align-self:flex-end;background:#3a2a5b;border-radius:12px 12px 3px 12px}.message strong{font-size:11px;color:#c6aaff}.message p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.message time{display:block;color:#9b94aa;font-size:9px;margin-top:4px}
+#messageForm{display:flex;gap:9px;padding:12px;border-top:1px solid #302c42}#messageInput{flex:1;min-width:0;background:#101019;border:1px solid #403a54;border-radius:10px;padding:10px;color:white;font:inherit;outline:none;font-size:12px}
+.remote-audio{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;grid-template-areas:"voice" "members" "chat"}.members{order:0}.members #memberList{display:flex;flex-wrap:wrap;gap:4px}.voice-stage{min-height:220px}}
+@media(max-width:520px){.top{padding:0 12px}.room-meta{font-size:11px;gap:5px}.top button{font-size:10px;padding:8px}.layout{padding:10px}.voice-panel{padding:14px}.voice-controls button{font-size:11px;padding:10px}.voice-user{width:105px}}
+
+/* Live voice activity ring */
+.voice-user{position:relative;overflow:visible}
+.voice-avatar{position:relative;isolation:isolate;z-index:1}
+.voice-avatar::before,.voice-avatar::after{
+  content:"";position:absolute;inset:-7px;border:2px solid rgba(126,235,184,.8);
+  border-radius:22px;opacity:0;transform:scale(.88);pointer-events:none;z-index:-1
+}
+.voice-user.speaking .voice-avatar::before{opacity:.9;animation:voicePulse 1.15s ease-out infinite}
+.voice-user.speaking .voice-avatar::after{opacity:.65;animation:voicePulse 1.15s ease-out .48s infinite}
+.voice-user.speaking .voice-avatar{box-shadow:0 0 0 2px #66e6b0,0 0 24px #66e6b077}
+@keyframes voicePulse{0%{transform:scale(.88);opacity:.85}100%{transform:scale(1.48);opacity:0}}
+.shared-files{display:flex;flex-direction:column;gap:7px;padding:0 12px}
+.shared-file{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#211d30;border:1px solid #39314d;border-radius:10px;font-size:11px}
+.shared-file a{color:#c6aaff;text-decoration:none;overflow-wrap:anywhere}
+.shared-file small{color:#948ca5;margin-inline-start:auto;white-space:nowrap}
+.attach-button{display:grid;place-items:center;width:40px;min-width:40px;border:1px solid #403a54;border-radius:10px;background:#211d30;cursor:pointer;font-size:19px}
+.attach-button:hover{background:#33264d}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روم | HiCome</title><link rel="stylesheet" href="/room.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="brand">Hi<span>Come</span></a>
+  <div class="room-meta"><span id="roomTitle">روم</span><code id="roomCode"></code></div>
+  <button id="leaveButton" class="outline">خروج از روم</button>
+</header>
+<main class="layout">
+  <section class="voice-panel">
+    <div class="panel-head"><div><span class="eyebrow">VOICE ROOM</span><h1>اتاق صوتی</h1></div><span id="connectionState" class="connection">متصل به روم</span></div>
+    <div class="voice-stage">
+      <div class="voice-empty" id="voiceEmpty"><div class="headphone">🎧</div><h2>آماده‌ای صحبت کنی؟</h2><p>برای فعال کردن میکروفون و ورود به گفتگوی صوتی، دکمه زیر رو بزن.</p></div>
+      <div class="voice-members" id="voiceMembers"></div>
+    </div>
+    <div class="voice-controls">
+      <button id="joinVoiceButton" class="join-voice"><span>🎙️</span> اتصال به صدا</button>
+      <button id="muteButton" disabled>🎤 قطع میکروفون</button>
+      <button id="leaveVoiceButton" disabled>⏹ خروج از صدا</button>
+      <span id="voiceStatus">هنوز به صدا وصل نشدی</span>
+    </div>
+    <div class="voice-note">با زدن «اتصال به صدا»، مرورگر اجازه دسترسی به میکروفون رو ازت می‌گیره.</div>
+  </section>
+  <aside class="members"><h3>اعضای روم</h3><div id="memberList"></div></aside>
+  <section class="chat">
+    <div class="chat-head"><h2>گفتگوی متنی روم</h2><span>اختیاری</span></div>
+    <div id="messages" class="messages"><div class="welcome">گفتگوی متنی کنار صدای روم در دسترسه.</div></div>
+    <div id="sharedFiles" class="shared-files" aria-live="polite"></div>
+    <form id="messageForm">
+      <label class="attach-button" for="fileInput" title="پیوست فایل" aria-label="پیوست فایل">📎</label>
+      <input id="fileInput" type="file" hidden>
+      <input id="messageInput" maxlength="1000" placeholder="پیام متنی..." autocomplete="off">
+      <button>ارسال</button>
+    </form>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/room.js"></script>
+</body></html>

@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090911">
+    <title>HiCome | Connect With Friends</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-gamepad"></i></span>
+            <span>Hi<span class="purple">Come</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">خانه</a>
+            <a href="#rooms">روم‌ها</a>
+            <a href="#features">امکانات</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span class="online-status">
+                <span class="status-dot"></span>
+                آنلاین
+            </span>
+            <button class="nav-button" onclick="openJoinModal()">
+                ورود به روم
+            </button>
+        </div>
+
+        <button class="mobile-menu" id="mobileMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <i class="fa-solid fa-bolt"></i>
+                    ارتباط بدون محدودیت
+                </div>
+
+                <h1>
+                    دنیای خودتو<br>
+                    با <span class="gradient-text">HiCome</span><br>
+                    بساز!
+                </h1>
+
+                <p class="hero-description">
+                    با دوستات دور هم جمع شو، صوتی صحبت کن،
+                    چت کن و فایل‌هات رو به اشتراک بذار.
+                    همه چیز در یک مکان!
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-button" onclick="openCreateModal()">
+                        <i class="fa-solid fa-plus"></i>
+                        ساخت روم جدید
+                    </button>
+
+                    <button class="secondary-button" onclick="openJoinModal()">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        ورود با کد دعوت
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>24/7</strong>
+                        <span>همیشه در دسترس</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div>
+                        <strong>HD</strong>
+                        <span>ارتباط صوتی</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div>
+                        <strong>FREE</strong>
+                        <span>رایگان</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Preview -->
+            <div class="hero-preview">
+                <div class="preview-card">
+
+                    <div class="preview-header">
+                        <div class="preview-title">
+                            <span class="preview-icon">
+                                <i class="fa-solid fa-headphones"></i>
+                            </span>
+                            <div>
+                                <h3>Gaming Room</h3>
+                                <span>روم دوستان</span>
+                            </div>
+                        </div>
+
+                        <span class="live-badge">
+                            <span></span> LIVE
+                        </span>
+                    </div>
+
+                    <div class="voice-area">
+                        <div class="voice-user active-user">
+                            <div class="avatar avatar-one">A</div>
+                            <span>Alex</span>
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+
+                        <div class="voice-user">
+                            <div class="avatar avatar-two">M</div>
+                            <span>Michael</span>
+                            <i class="fa-solid fa-microphone-slash"></i>
+                        </div>
+
+                        <div class="voice-user">
+                            <div class="avatar avatar-three">J</div>
+                            <span>John</span>
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                    </div>
+
+                    <div class="preview-chat">
+                        <div class="chat-message">
+                            <span class="chat-avatar">A</span>
+                            <div>
+                                <strong>Alex</strong>
+                                <p>سلام بچه‌ها! 👋</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-message">
+                            <span class="chat-avatar second">M</span>
+                            <div>
+                                <strong>Michael</strong>
+                                <p>خوش اومدی 🔥</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-footer">
+                        <span><i class="fa-solid fa-users"></i> 3 Members</span>
+                        <span><i class="fa-solid fa-volume-high"></i> Voice Connected</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-icon float-one">
+                    <i class="fa-solid fa-microphone"></i>
+                </div>
+
+                <div class="floating-icon float-two">
+                    <i class="fa-solid fa-message"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Rooms -->
+        <section class="rooms-section" id="rooms">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">COMMUNITY</span>
+                    <h2>روم‌های <span class="purple">محبوب</span></h2>
+                    <p>یه جمع خوب پیدا کن و بهشون ملحق شو.</p>
+                </div>
+
+                <button class="view-all" onclick="openCreateModal()">
+                    ساخت روم <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <div class="room-grid" id="roomGrid">
+
+                <article class="room-card">
+                    <div class="room-cover cover-one">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span class="room-online">● LIVE</span>
+                    </div>
+                    <div class="room-info">
+                        <h3>Gaming Zone</h3>
+                        <p>دورهمی گیمرها 🎮</p>
+                        <div class="room-bottom">
+                            <span><i class="fa-solid fa-users"></i> 12 نفر</span>
+                            <button onclick="joinDemoRoom('Gaming Zone')">ورود <i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="room-card">
+                    <div class="room-cover cover-two">
+                        <i class="fa-solid fa-music"></i>
+                        <span class="room-online">● LIVE</span>
+                    </div>
+                    <div class="room-info">
+                        <h3>Music World</h3>
+                        <p>موسیقی و گپ دوستانه 🎵</p>
+                        <div class="room-bottom">
+                            <span><i class="fa-solid fa-users"></i> 8 نفر</span>
+                            <button onclick="joinDemoRoom('Music World')">ورود <i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="room-card">
+                    <div class="room-cover cover-three">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <span class="room-online">● LIVE</span>
+                    </div>
+                    <div class="room-info">
+                        <h3>Chill Room</h3>
+                        <p>یه جای آروم برای صحبت ☕</p>
+                        <div class="room-bottom">
+                            <span><i class="fa-solid fa-users"></i> 5 نفر</span>
+                            <button onclick="joinDemoRoom('Chill Room')">ورود <i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading centered">
+                <span class="section-label">FEATURES</span>
+                <h2>همه چیز برای یه <span class="purple">دورهمی عالی</span></h2>
+                <p>ابزارهایی که ارتباط با دوستات رو جذاب‌تر می‌کنن.</p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon purple-bg">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3>چت صوتی</h3>
+                    <p>با دوستات به صورت زنده صحبت کن.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue-bg">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3>چت متنی</h3>
+                    <p>پیام بفرست و گفتگوهای جذاب داشته باش.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green-bg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>اشتراک فایل</h3>
+                    <p>فایل‌ها و تصاویرت رو به اشتراک بذار.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-gamepad"></i></span>
+            Hi<span class="purple">Come</span>
+        </a>
+        <p>Made for friends. Made for fun. © 2026 HiCome</p>
+    </footer>
+
+
+    <!-- Create Room Modal -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModals()">×</button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <h2>ساخت روم جدید</h2>
+            <p>اسم روم خودتو انتخاب کن.</p>
+
+            <input id="roomName" type="text" placeholder="مثلاً Gaming Room">
+
+            <button class="primary-button modal-submit" onclick="createRoom()">
+                ساخت روم
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Join Room Modal -->
+    <div class="modal-overlay" id="joinModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModals()">×</button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+
+            <h2>ورود به روم</h2>
+            <p>کد دعوت دوستت رو وارد کن.</p>
+
+            <input id="inviteCode" type="text" placeholder="مثلاً HC-123456">
+
+            <button class="primary-button modal-submit" onclick="joinRoom()">
+                ورود به روم
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModals()">×</button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="resultTitle">روم ساخته شد!</h2>
+            <p id="resultDescription">کد دعوت روم شما:</p>
+
+            <div class="invite-code-box">
+                <strong id="generatedCode"></strong>
+                <button onclick="copyCode()" title="کپی کد">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+
+            <button class="primary-button modal-submit" onclick="closeModals()">
+                عالیه!
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
