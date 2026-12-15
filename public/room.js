@@ -11,6 +11,7 @@ const leaveVoiceButton = document.getElementById("leaveVoiceButton");
 const voiceStatus = document.getElementById("voiceStatus");
 const sharedFiles = document.getElementById("sharedFiles");
 const fileInput = document.getElementById("fileInput");
+
 let myUsername = "";
 let localStream = null;
 let inVoice = false;
@@ -24,9 +25,22 @@ const speakingPeers = new Set();
 const peers = new Map();
 const pendingCandidates = new Map();
 const audioElements = new Map();
-const rtcConfig = {
+
+let rtcConfig = {
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 };
+
+async function loadRtcConfig() {
+  const response = await fetch("/api/rtc-config", {
+    credentials: "same-origin",
+    cache: "no-store"
+  });
+  const data = await response.json();
+  if (!response.ok || !data.success || !Array.isArray(data.iceServers)) {
+    throw new Error(data.message || "دریافت تنظیمات ارتباط صوتی انجام نشد.");
+  }
+  rtcConfig = { iceServers: data.iceServers };
+}
 
 function addMessage(data) {
   const empty = messages.querySelector(".welcome");
@@ -38,7 +52,9 @@ function addMessage(data) {
   const body = document.createElement("p");
   body.textContent = data.message;
   const time = document.createElement("time");
-  time.textContent = new Date(data.time || Date.now()).toLocaleTimeString("fa-IR", {hour:"2-digit",minute:"2-digit"});
+  time.textContent = new Date(data.time || Date.now()).toLocaleTimeString("fa-IR", {
+    hour: "2-digit", minute: "2-digit"
+  });
   item.append(name, body, time);
   messages.appendChild(item);
   messages.scrollTop = messages.scrollHeight;
@@ -51,7 +67,7 @@ function renderMembers(members) {
     row.className = "member";
     const avatar = document.createElement("span");
     avatar.className = "avatar";
-    avatar.textContent = (member.username || "?").slice(0,1).toUpperCase();
+    avatar.textContent = (member.username || "?").slice(0, 1).toUpperCase();
     const label = document.createElement("span");
     label.textContent = member.username;
     row.append(avatar, label);
@@ -68,7 +84,7 @@ function renderVoiceMembers(list) {
     card.dataset.peerId = member.id;
     const avatar = document.createElement("div");
     avatar.className = "voice-avatar";
-    avatar.textContent = (member.username || "?").slice(0,1).toUpperCase();
+    avatar.textContent = (member.username || "?").slice(0, 1).toUpperCase();
     const name = document.createElement("strong");
     name.textContent = member.username + (member.id === socket.id ? " (شما)" : "");
     const state = document.createElement("small");
@@ -78,7 +94,6 @@ function renderVoiceMembers(list) {
     voiceMembers.appendChild(card);
   });
 }
-
 
 function stopSpeakingMeter() {
   if (analyserFrame) cancelAnimationFrame(analyserFrame);
@@ -217,7 +232,9 @@ function createPeer(peerId) {
 
   pc.onconnectionstatechange = () => {
     if (pc.connectionState === "failed") {
-      voiceStatus.textContent = "اتصال صوتی برقرار نشد؛ ممکنه شبکه به TURN نیاز داشته باشه.";
+      voiceStatus.textContent = "اتصال صوتی برقرار نشد؛ تنظیمات TURN و شبکه را بررسی کن.";
+    } else if (pc.connectionState === "connected") {
+      voiceStatus.textContent = "اتصال صوتی برقرار شد.";
     }
   };
   return pc;
@@ -264,19 +281,26 @@ async function handleSignal(from, signal) {
 async function joinVoice() {
   if (inVoice) return;
   joinVoiceButton.disabled = true;
-  voiceStatus.textContent = "در حال دریافت اجازه میکروفون...";
+  voiceStatus.textContent = "در حال آماده‌سازی ارتباط صوتی...";
   try {
     if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error("مرورگر یا آدرس فعلی از میکروفون پشتیبانی نمی‌کند. برای تست از localhost یا HTTPS استفاده کن.");
+      throw new Error("مرورگر یا آدرس فعلی از میکروفون پشتیبانی نمی‌کند. از localhost یا HTTPS استفاده کن.");
     }
-    // Permission is requested only after the user presses the join button.
+
+    // Load STUN/TURN configuration before creating any peer connections.
+    await loadRtcConfig();
+
+    voiceStatus.textContent = "در حال دریافت اجازه میکروفون...";
     localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+
     const result = await new Promise(resolve => socket.emit("voice-join", resolve));
     if (!result?.success) throw new Error(result?.message || "ورود به گفتگوی صوتی انجام نشد.");
+
     inVoice = true;
     muted = false;
     startSpeakingMeter();
-    result.peers.forEach(peerId => startOffer(peerId));
+    (result.peers || []).forEach(peerId => startOffer(peerId));
+
     joinVoiceButton.hidden = true;
     muteButton.disabled = false;
     leaveVoiceButton.disabled = false;
@@ -310,6 +334,7 @@ function leaveVoice() {
   socket.emit("voice-speaking", { speaking: false });
   socket.emit("voice-leave");
   stopSpeakingMeter();
+
   for (const [id, pc] of peers) {
     pc.close();
     const audio = audioElements.get(id);
@@ -318,6 +343,7 @@ function leaveVoice() {
   peers.clear();
   audioElements.clear();
   pendingCandidates.clear();
+
   if (localStream) localStream.getTracks().forEach(track => track.stop());
   localStream = null;
   inVoice = false;
@@ -335,18 +361,20 @@ async function startRoom() {
   if (roomStarted) return;
   if (!code) { location.href = "/"; return; }
   try {
-    const me = await fetch("/api/me", {credentials:"same-origin"}).then(r => r.json());
+    const me = await fetch("/api/me", { credentials: "same-origin" }).then(r => r.json());
     if (!me.user) { location.href = "/auth.html"; return; }
     myUsername = me.user.username;
     document.getElementById("roomCode").textContent = code;
-    const check = await new Promise(resolve => socket.emit("check-room", {code}, resolve));
+
+    const check = await new Promise(resolve => socket.emit("check-room", { code }, resolve));
     if (!check?.success) {
       alert(check?.message || "روم پیدا نشد.");
       location.href = "/";
       return;
     }
+
     document.getElementById("roomTitle").textContent = check.name;
-    socket.emit("join-room", {code}, response => {
+    socket.emit("join-room", { code }, response => {
       if (!response?.success) {
         alert(response?.message || "ورود به روم انجام نشد.");
         location.href = "/";
@@ -355,8 +383,9 @@ async function startRoom() {
       roomStarted = true;
       renderMembers(response.room.members);
       (response.history || []).forEach(addMessage);
-      fetch(`/api/rooms/${encodeURIComponent(code)}/files`, {credentials:"same-origin"})
-        .then(r => r.json()).then(data => (data.files || []).reverse().forEach(renderFile))
+      fetch(`/api/rooms/${encodeURIComponent(code)}/files`, { credentials: "same-origin" })
+        .then(r => r.json())
+        .then(data => (data.files || []).reverse().forEach(renderFile))
         .catch(() => {});
       document.getElementById("connectionState").textContent = "متصل به روم";
     });
@@ -366,7 +395,9 @@ async function startRoom() {
 }
 
 socket.on("connect", startRoom);
-socket.on("connect_error", () => document.getElementById("connectionState").textContent = "اتصال برقرار نشد");
+socket.on("connect_error", () => {
+  document.getElementById("connectionState").textContent = "اتصال برقرار نشد";
+});
 socket.on("room-updated", room => renderMembers(room.members));
 socket.on("new-message", addMessage);
 socket.on("new-file", renderFile);
@@ -378,7 +409,7 @@ socket.on("voice-speaking", data => {
   if (card) card.classList.toggle("speaking", Boolean(data.speaking));
 });
 socket.on("voice-peer-joined", () => {
-  // The new participant creates the offer; this side waits for it.
+  // The participant who just joined starts the offer to existing voice participants.
 });
 socket.on("voice-signal", data => handleSignal(data.from, data.signal));
 socket.on("voice-peer-left", data => {
@@ -396,20 +427,23 @@ joinVoiceButton.addEventListener("click", joinVoice);
 muteButton.addEventListener("click", toggleMute);
 leaveVoiceButton.addEventListener("click", leaveVoice);
 fileInput.addEventListener("change", () => uploadSelectedFile(fileInput.files?.[0]));
+
 document.getElementById("messageForm").addEventListener("submit", event => {
   event.preventDefault();
   const input = document.getElementById("messageInput");
   const message = input.value.trim();
   if (!message) return;
-  socket.emit("send-message", {message});
+  socket.emit("send-message", { message });
   input.value = "";
   input.focus();
 });
+
 document.getElementById("leaveButton").addEventListener("click", () => {
   leaveVoice();
   socket.emit("leave-room");
   location.href = "/";
 });
+
 window.addEventListener("beforeunload", () => {
   stopSpeakingMeter();
   if (localStream) localStream.getTracks().forEach(track => track.stop());
